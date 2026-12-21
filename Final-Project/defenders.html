@@ -4,39 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
-    <link rel="icon" type="image/x-icon" href="./assets/favicon_io/favicon.ico">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <script type="module" src="js/main.js" defer></script>
     <title>Defenders of the Realm</title>
+    <meta name="claude:search" content="A side-view strategy battle game in the style of Zombie Trailer Park, drawn as a stitched medieval tapestry. Earn mana, train troops, upgrade them and break the enemy tower across five campaign levels against hares, foxes, boars and snails from the margins of old manuscripts.">
+    <meta name="description" content="Send troops, upgrade them and break the other tower before yours falls. A battle game stitched like a tapestry.">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon_io/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Uncial+Antiqua&display=swap">
+    <link rel="stylesheet" href="defenders.css">
 </head>
 
 <body>
-    <nav>
-        <div class="logo">
-            <a href="index.html"><img src="./assets/logos/MyLogo1SideNoBG.png" alt="website logo"></a>
+    <header id="top">
+        <a class="home" href="index.html">Home</a>
+        <div class="fort"><span>Your tower</span><div class="bar"><i id="hp0"></i></div></div>
+        <canvas id="map" aria-label="Map of the battlefield. Click to look somewhere."></canvas>
+        <div class="fort right"><span>Their tower</span><div class="bar foe"><i id="hp1"></i></div></div>
+        <div class="tools">
+            <button id="speed" type="button" aria-label="Game speed">1x</button>
+            <button id="pause" type="button">Pause</button>
         </div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="my-work.html">My Work</a></li>
-        </ul>
-    </nav>
+        <button id="mute" type="button">Sound on</button>
+    </header>
 
+    <main id="stage">
+        <h1 class="hidden">Defenders of the Realm</h1>
+        <canvas id="scene"></canvas>
+        <div id="sheet" class="sheet" hidden></div>
+    </main>
 
-    <div id="game-container">
-        <header>
-            <h1 id="game-title">Defenders of the Realm</h1>
-            <p id="game-intro">Welcome to Defenders of the Realm. Select troops from the options to deploy and protect
-                your
-                base. Click
-                anywhere on the canvas to spawn the selected troops.</p>
-        </header>
-        <div id="sketch-holder"></div>
+    <footer id="deck">
+        <section id="battle-deck" hidden>
+            <div class="purse"><b id="mana">0</b><span>mana, <span id="income">+9</span> a second</span></div>
+            <p id="tip" aria-live="polite"></p>
+            <div class="row" id="troops"></div>
+            <div class="row" id="works"></div>
+        </section>
+        <section id="menu-deck">
+            <div class="intro">
+                <p>The beasts have climbed out of the margins. Train troops, spend wisely, and break their tower before they break yours.</p>
+                <div class="links">
+                    <button id="armoury" type="button">Armoury</button>
+                    <button id="skirmish" type="button">Skirmish</button>
+                </div>
+            </div>
+            <div class="levels" id="levels"></div>
+        </section>
+    </footer>
 
-    </div>
-
-
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
