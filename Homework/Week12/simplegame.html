@@ -4,73 +4,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
+    <title>Overprint</title>
+    <meta name="claude:search" content="An arcade dodging game styled as a screen print. You steer a running ink drop to a square, and every route you take comes back as a red echo to avoid. Loop your trail around echoes to cut them out. Each run ends as an abstract poster made from your own movement.">
+    <meta name="description" content="A game where everything that can hurt you is something you did earlier. Every run leaves you with a print.">
     <link rel="icon" type="image/x-icon" href="./assets/favicon_io/favicon.ico">
-    <title>
-        Simple Game
-    </title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Dela+Gothic+One&display=swap">
+    <link rel="stylesheet" href="simplegame.css">
 </head>
 
 <body>
-    <nav>
-        <div class="logo"><a href="index.html"><img src="./assets/logos/MyLogo1SideNoBG.png" alt=" website logo"></a>
-        </div>
-        <ul class="nav-links">
+    <header>
+        <nav aria-label="Site">
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
-            <a href="hobbies.html">My Hobbies</a>
-            <a href="my-work.html">My Work</a>
+            <a href="my-work.html">My work</a>
             <a href="contact.html">Contact</a>
-            <a href="portrait.html">Self portrait</a>
-        </ul>
-    </nav>
+        </nav>
+        <div class="hud" id="hud">
+            <div class="layers">
+                <span id="layer-text">Layer 0 of 20</span>
+                <div class="strip" id="strip" aria-hidden="true"></div>
+            </div>
+            <div class="stat"><span>Score</span><b id="score">0</b></div>
+            <div class="stat"><span>Lives</span><div class="pips" id="lives" role="img"></div></div>
+            <div class="stat"><span>Slips</span><div class="pips slips" id="slips" role="img"></div></div>
+        </div>
+        <div class="tools">
+            <button id="pause" type="button">Pause</button>
+            <button id="mute" type="button" aria-pressed="false">Sound on</button>
+        </div>
+    </header>
 
-    <div id="canvas-container"></div>
-    <div class="instructions">
-        <h3>Game Instructions</h3>
-        <ul>
-            <li><span class="player"></span> Player - Use arrow keys to move</li>
-            <li><span class="obstacle"></span> Obstacle - Avoid or interact</li>
-            <li><span class="exit"></span> Exit - Reach to win the game</li>
-        </ul>
-        <p>Try to reach the green exit. Click anywhere to add more obstacles for a challenge!</p>
-        <p>HINT: Press 'c' to disable collisions for walls and objects for easy mode!</p>
+    <main id="stage">
+        <canvas id="sheet" aria-label="Overprint playing field"></canvas>
+
+        <section class="card" id="menu">
+            <div class="scene" id="scene" aria-hidden="true"></div>
+            <h1>Overprint</h1>
+            <p>Reach the square. The route you took comes back as an echo, and you have to dodge it. Then do it again.</p>
+            <div class="actions">
+                <button class="main" id="play" type="button">Play</button>
+                <button id="daily" type="button">Daily print</button>
+            </div>
+            <p class="small" id="records"></p>
+            <fieldset>
+                <legend>Ink</legend>
+                <div class="inks" id="inks"></div>
+                <p class="small" id="ink-note" aria-live="polite"></p>
+            </fieldset>
+            <details>
+                <summary>Controls</summary>
+                <dl>
+                    <dt>Move</dt><dd>Arrow keys or WASD, hold the mouse button, or drag a finger</dd>
+                    <dt>Slip</dt><dd>Space, C, right click, or tap with a second finger</dd>
+                    <dt>Other</dt><dd>P pauses, R restarts, M mutes</dd>
+                </dl>
+            </details>
+        </section>
+
+        <section class="card" id="paused" hidden>
+            <h2 tabindex="-1">Paused</h2>
+            <div class="actions">
+                <button class="main" id="resume" type="button">Resume</button>
+                <button id="restart" type="button">Restart</button>
+                <button id="quit" type="button">Menu</button>
+            </div>
+        </section>
+
+        <section class="card results" id="results" hidden>
+            <img id="print" alt="The abstract print made by this run">
+            <div>
+                <h2 id="result-title" tabindex="-1"></h2>
+                <p id="result-text"></p>
+                <p class="unlock" id="unlock" hidden></p>
+                <div class="actions">
+                    <button class="main" id="again" type="button">Print another</button>
+                    <button id="continue" type="button" hidden>Keep printing</button>
+                    <a class="button" id="save" download="overprint.png">Save print</a>
+                    <button id="copy" type="button">Copy result</button>
+                    <button id="to-menu" type="button">Menu</button>
+                </div>
+                <p class="small" id="save-note" hidden>To keep the print, right-click it or press and hold.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom">
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <button id="slip-button" type="button" hidden>Slip</button>
     </div>
 
+    <script src="overprint-core.js"></script>
+    <script src="overprint-art.js"></script>
     <script src="simplegame.js"></script>
 </body>
-<footer>
-    <div class="footer-container" id="footer">
-        <div class="footer-section">
-            <h4>About Me</h4>
-            <p>Computer Science student passionate about software development and machine learning. Exploring innovative
-                solutions to complex problems.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./my-work.html">Projects/Portfolio</a></li>
-                <li><a href="./hobbies.html">My Hobbies</a></li>
-                <li><a href="./about.html">About</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Contact Information</h4>
-            <!-- <p>Email: your.email@example.com</p> -->
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/charles-werk/">Charles Werk</a></p>
-            <p>GitHub: <a href="https://github.com/Werk17">Werk17</a></p>
-        </div>
-        <div class="footer-section">
-            <h4>Connect with Me</h4>
-            <a href="https://www.linkedin.com/in/charles-werk/"><img src="linkedin-icon.png" alt="LinkedIn"></a>
-            <a href="https://github.com/Werk17"><img src="github-icon.png" alt="GitHub"></a>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>© 2024 Charles Werk. All rights reserved.</p>
-    </div>
-</footer>
 
 </html>

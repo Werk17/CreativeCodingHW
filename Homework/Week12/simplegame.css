@@ -1,0 +1,148 @@
+/* Overprint. Colours come from the chosen ink set; simplegame.js sets them. */
+:root {
+    --bed: #f5bd1f;
+    --paper: #faf8f4;
+    --ink: #17161c;
+    --player: #1f4fd8;
+    --echo: #e8412f;
+    --on-bed: #17161c;
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px max(16px, 2vw) 14px;
+    background: var(--bed);
+    color: var(--on-bed);
+    font: 500 16px/1.45 Archivo, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    transition: background-color .3s;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; }
+nav { display: flex; gap: 18px; }
+nav a { color: inherit; text-underline-offset: 4px; padding: 8px 0; }
+.playing nav { display: none; }
+
+.hud { display: none; flex: 1; align-items: center; gap: 10px 30px; }
+.playing .hud { display: flex; }
+.layers { flex: 1; max-width: 420px; font-variant-numeric: tabular-nums; }
+.strip { display: flex; gap: 3px; margin-top: 8px; }
+.strip i { flex: 1; height: 12px; border: 2px solid var(--on-bed); }
+.strip i.on { background: var(--on-bed); }
+.strip i.bold { height: 18px; margin-top: -6px; }
+.stat span { display: block; font-size: 14px; line-height: 1.2; }
+.stat b { display: block; min-width: 3.2em; font: 400 22px/1.15 "Dela Gothic One", Archivo, sans-serif; font-variant-numeric: tabular-nums; }
+.pips { display: flex; gap: 5px; height: 25px; align-items: center; }
+.pips svg { width: 26px; height: 26px; margin-right: -3px; }
+.pips i { width: 18px; height: 18px; border: 2px solid var(--on-bed); border-radius: 50%; background: linear-gradient(to top, var(--on-bed) var(--fill, 0%), transparent var(--fill, 0%)); }
+.slips i { border-radius: 0; }
+
+.tools { display: none; gap: 8px; }
+.playing .tools { display: flex; }
+
+button, .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 16px/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h2:focus { outline: none; }
+
+#stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+#sheet { display: block; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+
+.card {
+    position: absolute;
+    left: max(0px, 50% - 540px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(400px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 28px 30px;
+    background: var(--ink);
+    color: var(--paper);
+}
+/* The scene stands on a strip of the bed colour, off the top of the menu. */
+.scene { display: flex; align-items: flex-end; gap: 2px; margin: -28px -30px 22px; padding: 18px 24px 10px; background: var(--bed); border: 4px solid var(--ink); }
+.scene svg { flex: 1; height: auto; }
+.scene svg:first-child { flex: 1.35; }
+.scene svg:last-child { margin-left: 14px; }
+h1, h2 { font-family: "Dela Gothic One", Archivo, sans-serif; font-weight: 400; line-height: 1.05; }
+h1 { font-size: 46px; margin-bottom: 14px; }
+h2 { font-size: 36px; margin-bottom: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 14px; }
+.card .main { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.card .main:hover { background: var(--bed); border-color: var(--bed); color: var(--on-bed); }
+.small { font-size: 14px; }
+.small:empty { display: none; }
+
+fieldset { border: 0; padding: 0; margin: 18px 0 12px; }
+legend { font-weight: 700; margin-bottom: 8px; }
+.inks { display: flex; gap: 8px; }
+.inks button { position: relative; flex: 1; max-width: 56px; padding: 0; overflow: hidden; border-color: var(--paper); }
+.inks button[aria-pressed=true] { outline: 3px solid var(--paper); outline-offset: 3px; }
+.inks svg { width: 100%; height: 100%; display: block; }
+.inks .locked svg { opacity: .35; }
+#ink-note { margin-top: 10px; }
+
+summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+#paused { left: 50%; transform: translate(-50%, -50%); }
+.results { left: 50%; transform: translate(-50%, -50%); width: min(860px, 100%); display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+.results img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }
+.unlock { margin-top: 12px; padding: 8px 12px; background: var(--bed); color: var(--on-bed); font-weight: 700; }
+
+.bottom { display: flex; align-items: center; gap: 14px; }
+.bottom .hint { flex: 1; }
+#slip-button { flex: none; width: 116px; min-height: 72px; background: var(--ink); color: var(--paper); border: 0; font-size: 20px; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.hint { min-height: 1.45em; text-align: center; font-weight: 700; font-size: 18px; }
+
+@media (max-width: 760px) {
+    body { padding: 8px 10px 10px; gap: 8px; }
+    .playing .hud { flex-basis: 100%; gap: 8px 18px; flex-wrap: wrap; justify-content: space-between; order: 2; }
+    .layers { flex-basis: 100%; max-width: none; }
+    .playing .tools { flex: 1; justify-content: space-between; }
+    .tools button { min-height: 44px; }
+    .hint { font-size: 16px; min-height: 2.9em; }
+    .card { top: auto; bottom: 0; left: 0; transform: none; padding: 20px; }
+    .scene { margin: -20px -20px 16px; padding: 10px 20px 6px; }
+    #paused { left: 0; transform: none; }
+    .results { left: 0; transform: none; width: 100%; grid-template-columns: 1fr; gap: 16px; }
+    .results img { max-height: 27vh; }
+    h1 { font-size: 40px; }
+}
+
+/* Short, wide windows: phones held sideways. */
+@media (max-height: 520px) and (min-width: 600px) {
+    .hint { min-height: 1.3em; font-size: 15px; }
+    body { gap: 4px; padding-block: 6px; }
+    #slip-button { position: absolute; right: 16px; bottom: 16px; }
+    .card { padding: 16px 20px; }
+    .scene { display: none; }
+    h1 { font-size: 34px; }
+    .results img { max-height: 70vh; }
+}
+
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
